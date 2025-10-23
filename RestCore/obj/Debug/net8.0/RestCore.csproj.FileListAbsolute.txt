@@ -1,0 +1,15 @@
+/Users/sekose/Documents/RestCore/RestCore/bin/Debug/net8.0/RestCore.deps.json
+/Users/sekose/Documents/RestCore/RestCore/bin/Debug/net8.0/RestCore.dll
+/Users/sekose/Documents/RestCore/RestCore/bin/Debug/net8.0/RestCore.pdb
+/Users/sekose/Documents/RestCore/RestCore/bin/Debug/net8.0/RestCoreCache.dll
+/Users/sekose/Documents/RestCore/RestCore/bin/Debug/net8.0/RestCoreCache.pdb
+/Users/sekose/Documents/RestCore/RestCore/obj/Debug/net8.0/RestCore.csproj.AssemblyReference.cache
+/Users/sekose/Documents/RestCore/RestCore/obj/Debug/net8.0/RestCore.GeneratedMSBuildEditorConfig.editorconfig
+/Users/sekose/Documents/RestCore/RestCore/obj/Debug/net8.0/RestCore.AssemblyInfoInputs.cache
+/Users/sekose/Documents/RestCore/RestCore/obj/Debug/net8.0/RestCore.AssemblyInfo.cs
+/Users/sekose/Documents/RestCore/RestCore/obj/Debug/net8.0/RestCore.csproj.CoreCompileInputs.cache
+/Users/sekose/Documents/RestCore/RestCore/obj/Debug/net8.0/RestCore.csproj.Up2Date
+/Users/sekose/Documents/RestCore/RestCore/obj/Debug/net8.0/RestCore.dll
+/Users/sekose/Documents/RestCore/RestCore/obj/Debug/net8.0/refint/RestCore.dll
+/Users/sekose/Documents/RestCore/RestCore/obj/Debug/net8.0/RestCore.pdb
+/Users/sekose/Documents/RestCore/RestCore/obj/Debug/net8.0/ref/RestCore.dll

@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>RestCore</id>
+    <version>0.0.1</version>
+    <title>Obiwan Framework Core Client</title>
+    <authors>Obiwan Team</authors>
+    <description>Provides client helper services.</description>
+    <releaseNotes>Helpers for header settings created, name fixed</releaseNotes>
+    <copyright>by Obiwan Team</copyright>
+    <tags>Hepsiburada, Client Core</tags>
+    <repository type="Git" url="https://gitlab.hepsiburada.com/obiwan/loyalty/backend/obiwan-framework" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="RestCoreCache" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="AngleSharp" version="0.17.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Http.Features" version="5.0.17" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging" version="8.0.0" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="13.0.3" exclude="Build,Analyzers" />
+        <dependency id="StackExchange.Redis" version="2.9.11" exclude="Build,Analyzers" />
+        <dependency id="protobuf-net" version="3.2.30" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="/Users/sekose/Documents/RestCore/RestCore/bin/Debug/net8.0/RestCore.dll" target="lib/net8.0/RestCore.dll" />
+  </files>
+</package>
