@@ -1,8 +1,7 @@
 using Microsoft.Extensions.Logging;
 using ProtoBuf;
-using RestCore.Models.Exceptions;
 
-namespace Obiwan.Clients.Core.Services.Constants;
+namespace RestCore.Services.Constants;
 
 public class OfflineStorageService(ILogger logger) : IOfflineStorageService
 {
@@ -13,13 +12,19 @@ public class OfflineStorageService(ILogger logger) : IOfflineStorageService
     {
         var value = GetKeyValuePairList().Find(x => x.Key == key);
         if (value is null || string.IsNullOrWhiteSpace(value?.Value))
-            throw new NotFoundException(key, nameof(value));
+            return null;
+
+        if (IsStorageExpired(value.ExpireAt))
+        {
+            RemoveKeyValuePair(key);
+            return null;
+        }
 
         logger?.LogInformation("Template Fetched By Constants Service, TemplateValue: {value}", value);
         return value?.Value;
     }
 
-    public void SaveChangesOnValue(string key, string value,  TimeSpan expiration)
+    public void SaveChangesOnValue(string key, string value, TimeSpan expiration)
     {
         var keyValuePairs = GetKeyValuePairList();
         var existingValue = keyValuePairs.Find(x => x.Key == key);
@@ -28,7 +33,7 @@ public class OfflineStorageService(ILogger logger) : IOfflineStorageService
         {
             if (existingValue.Value.Equals(value)) return;
             existingValue.Value = value;
-            existingValue.ExpireAt = expiration;
+            existingValue.ExpireAt = DateTime.UtcNow.Add(expiration);
         }
         else
         {
@@ -43,7 +48,21 @@ public class OfflineStorageService(ILogger logger) : IOfflineStorageService
     private KeyValuePair CreateKeyValuePair(string key, string value, TimeSpan expiration)
     {
         var isKeyExist = _keyValuePairs.Exists(x => x.Key == key);
-        return isKeyExist ? null : new KeyValuePair { Key = key, Value = value, ExpireAt = expiration };
+        return isKeyExist
+            ? null
+            : new KeyValuePair { Key = key, Value = value, ExpireAt = DateTime.UtcNow.Add(expiration) };
+    }
+
+    private void RemoveKeyValuePair(string key)
+    {
+        var keyValuePairs = GetKeyValuePairList();
+        var existingValue = keyValuePairs.Find(x => x.Key == key);
+
+        if (existingValue != null)
+        {
+            keyValuePairs.Remove(existingValue);
+            SaveSettingsToFile(new OfflineStorage { KeyValuePairs = keyValuePairs });
+        }
     }
 
     private List<KeyValuePair> GetKeyValuePairList()
@@ -71,5 +90,12 @@ public class OfflineStorageService(ILogger logger) : IOfflineStorageService
     {
         using var file = File.Create(StorageFilePath);
         Serializer.Serialize(file, offlineStorage);
+    }
+
+    private static bool IsStorageExpired(DateTime expireAt)
+    {
+        var expirationUtc = new DateTime(expireAt.Ticks, DateTimeKind.Utc);
+        var now = DateTime.UtcNow;
+        return DateTime.Compare(expirationUtc, now) < 0;
     }
 }

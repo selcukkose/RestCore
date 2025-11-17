@@ -1,7 +1,4 @@
-using RestCore.Models;
-using RestCore.RequestService;
 using RestCoreCache;
-using RestCoreTest.Responses;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,8 +13,8 @@ var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 
-    app.UseSwagger();
-    app.UseSwaggerUI();
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
 
@@ -25,7 +22,7 @@ app.UseHttpsRedirection();
 app.MapControllers();
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
+internal record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {
     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }

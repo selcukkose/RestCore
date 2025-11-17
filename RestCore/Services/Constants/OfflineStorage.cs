@@ -1,6 +1,6 @@
 using ProtoBuf;
 
-namespace Obiwan.Clients.Core.Services.Constants;
+namespace RestCore.Services.Constants;
 
 [ProtoContract]
 public class OfflineStorage
@@ -14,6 +14,6 @@ public class KeyValuePair
     [ProtoMember(1)] public string Key { get; set; }
 
     [ProtoMember(2)] public string Value { get; set; }
-    
-    [ProtoMember(3)] public TimeSpan ExpireAt { get; set; }
+
+    [ProtoMember(3)] public DateTime ExpireAt { get; set; }
 }

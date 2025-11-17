@@ -8,7 +8,7 @@ public class InMemoryCacheServiceTest
     private const string TestValue = "test value";
     private static readonly TimeSpan TestExpiration = TimeSpan.FromMinutes(5);
     private readonly ICacheService _cacheService = new InMemoryCacheService();
-    
+
     [Fact]
     public void AddItemToCache_ShouldReturnTrue()
     {
@@ -20,7 +20,7 @@ public class InMemoryCacheServiceTest
         // Assert
         Assert.True(result);
     }
-    
+
     [Fact]
     public void GetItemFromCache_ShouldReturnValue()
     {
@@ -33,7 +33,7 @@ public class InMemoryCacheServiceTest
         // Assert
         Assert.Equal(TestValue, result);
     }
-    
+
     [Fact]
     public void RemoveItemFromCache_ShouldReturnTrue()
     {
@@ -46,7 +46,7 @@ public class InMemoryCacheServiceTest
         // Assert
         Assert.True(result);
     }
-    
+
     [Fact]
     public void GetOrAddItem_ShouldReturnExistingValue()
     {
@@ -59,7 +59,7 @@ public class InMemoryCacheServiceTest
         // Assert
         Assert.Equal(TestValue, result);
     }
-    
+
     [Fact]
     public void GetOrAddItem_ShouldAddNewValue()
     {
@@ -71,7 +71,7 @@ public class InMemoryCacheServiceTest
         // Assert
         Assert.Equal(TestValue, result);
     }
-    
+
     [Fact]
     public void GetExpiredItem_ShouldReturnDefault()
     {

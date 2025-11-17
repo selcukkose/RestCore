@@ -1,5 +1,4 @@
-using Microsoft.VisualBasic.CompilerServices;
-using Obiwan.Clients.Core.Utils;
+using RestCoreCache.Utils;
 
 namespace RestCoreCache.Services;
 
@@ -18,10 +17,7 @@ public class HybridCacheService(
     public T? GetOrAdd<T>(string key, T? value, TimeSpan expiration)
     {
         var cacheValue = Get<T>(key);
-        if (!ProjectUtils.IsNullOrEmpty(cacheValue))
-        {
-            return cacheValue;
-        }
+        if (!ProjectUtils.IsNullOrEmpty(cacheValue)) return cacheValue;
 
         Add(key, value, expiration);
         return inMemoryCacheService.Get<T>(key);

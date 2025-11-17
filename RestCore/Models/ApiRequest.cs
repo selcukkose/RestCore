@@ -14,8 +14,8 @@ public struct ApiRequest
     public IFormFile File { get; set; } = null;
     public IDictionary<string, object> Headers { get; set; } = null;
     public CancellationToken CancellationToken { get; set; } = new();
-    public StorageItem CacheSettings { get; set; } = new ();
-    public StorageItem SaveForOfflineSettings { get; set; } = new ();
+    public StorageItem CacheSettings { get; set; } = new();
+    public StorageItem SaveForOfflineSettings { get; set; } = new();
     public bool IsLogEnabled { get; set; } = false;
 }
 

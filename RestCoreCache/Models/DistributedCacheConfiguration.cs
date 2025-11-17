@@ -1,4 +1,4 @@
-namespace Obiwan.Cache.HybridCache;
+namespace RestCoreCache.Models;
 
 public class DistributedCacheConfiguration
 {

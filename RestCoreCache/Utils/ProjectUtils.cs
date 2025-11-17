@@ -1,4 +1,4 @@
-namespace Obiwan.Clients.Core.Utils;
+namespace RestCoreCache.Utils;
 
 public static class ProjectUtils
 {

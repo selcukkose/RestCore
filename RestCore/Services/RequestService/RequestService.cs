@@ -2,11 +2,11 @@ using System.Net.Mime;
 using System.Text;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
-using Obiwan.Clients.Core.Services.Constants;
 using RestCore.Models;
+using RestCore.Services.Constants;
 using RestCoreCache.Services;
 
-namespace RestCore.RequestService;
+namespace RestCore.Services.RequestService;
 
 public class RequestService : IRequestService
 {
@@ -35,7 +35,6 @@ public class RequestService : IRequestService
     {
         try
         {
-            throw new ArgumentNullException(nameof(request));
             if (request.CacheSettings is { IsEnabled: true })
                 return await HandleCachedRequest<TResponse>(method, request, request.CacheSettings.ExpireTime);
 
@@ -45,6 +44,11 @@ public class RequestService : IRequestService
         {
             return CheckForOfflineSettings<TResponse>(request);
         }
+    }
+
+    public async Task<ApiResponse<HttpResponseMessage>> Send(HttpMethod method, ApiRequest request)
+    {
+        return await Send<HttpResponseMessage>(method, request);
     }
 
     public async Task<HttpResponseMessage> SendBaseRequest(HttpMethod httpMethod, ApiRequest request)
@@ -62,7 +66,7 @@ public class RequestService : IRequestService
     {
         if (_hybridCacheService == null) return new ApiResponse<TResponse>(string.Empty);
         ApiResponse<TResponse> response = null;
-        
+
         try
         {
             var cacheValue = await _hybridCacheService.GetAsync<TResponse>(request.CacheSettings.Key);
@@ -80,7 +84,7 @@ public class RequestService : IRequestService
         {
             if (response != null)
                 return response;
-            
+
             return await MakeRequestAndLog<TResponse>(method, request);
         }
     }
@@ -132,7 +136,8 @@ public class RequestService : IRequestService
             new ApiResponse<TResponse>(await SendBaseRequest(method, request), request.CancellationToken);
 
         if (request.SaveForOfflineSettings is { IsEnabled: true })
-            _offlineStorageService.SaveChangesOnValue(request.SaveForOfflineSettings.Key, response.ContentAsString, request.SaveForOfflineSettings.ExpireTime);
+            _offlineStorageService.SaveChangesOnValue(request.SaveForOfflineSettings.Key, response.ContentAsString,
+                request.SaveForOfflineSettings.ExpireTime);
 
         if (request.IsLogEnabled)
             _logger?.LogInformation("{Method} Response: {@Payload}", request.Source, response);

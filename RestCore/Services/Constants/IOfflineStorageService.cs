@@ -1,4 +1,4 @@
-namespace Obiwan.Clients.Core.Services.Constants;
+namespace RestCore.Services.Constants;
 
 public interface IOfflineStorageService
 {

@@ -5,7 +5,7 @@ namespace RestCoreCache.Services;
 public class InMemoryCacheService : IInMemoryCacheService
 {
     private static readonly Dictionary<string, string> InMemoryCache = [];
-    private static readonly Dictionary<string, TimeSpan> InMemoryCacheExpiration = [];
+    private static readonly Dictionary<string, DateTime> InMemoryCacheExpiration = [];
 
     public bool Add<T>(string key, T value, TimeSpan expiration)
     {
@@ -13,7 +13,7 @@ public class InMemoryCacheService : IInMemoryCacheService
         {
             if (value == null)
                 return false;
-            
+
             if (IsCacheExpired(key))
                 Remove(key);
 
@@ -21,6 +21,7 @@ public class InMemoryCacheService : IInMemoryCacheService
                 return true;
 
             InMemoryCache.Add(key, JsonConvert.SerializeObject(value));
+            InMemoryCacheExpiration.Add(key, DateTime.UtcNow.Add(expiration));
             return true;
         }
         catch
@@ -53,12 +54,12 @@ public class InMemoryCacheService : IInMemoryCacheService
                 Remove(key);
 
             var value = InMemoryCache[key];
-            
+
             return IsKeyExists(key) ? JsonConvert.DeserializeObject<T>(InMemoryCache[key]) : default;
         }
         catch
         {
-           return default;
+            return default;
         }
     }
 
@@ -73,17 +74,17 @@ public class InMemoryCacheService : IInMemoryCacheService
             return false;
         }
     }
+
     private static bool IsKeyExists(string key)
     {
         return InMemoryCache.ContainsKey(key);
     }
-    
+
     private static bool IsCacheExpired(string key)
     {
-        if (!InMemoryCacheExpiration.TryGetValue(key, out var expiration))
+        if (!InMemoryCacheExpiration.TryGetValue(key, out var expirationUtc))
             return false;
-        var expirationUtc = new DateTime(expiration.Ticks, DateTimeKind.Utc);
-        var now = DateTime.UtcNow;
-        return DateTime.Compare(expirationUtc, now) < 0;
+
+        return DateTime.UtcNow >= expirationUtc;
     }
 }

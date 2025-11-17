@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
-using Obiwan.Cache.HybridCache;
-using Obiwan.Clients.Core.Utils;
+using RestCoreCache.Models;
+using RestCoreCache.Utils;
 using StackExchange.Redis;
 
 namespace RestCoreCache.Services;
@@ -73,7 +73,7 @@ public class DistributedCacheService(
 
     public async Task<T?> GetAsync<T>(string key)
     {
-        var cacheValue = await _database.StringGetAsync(key, CommandFlags.None);
+        var cacheValue = await _database.StringGetAsync(key);
         try
         {
             var deserializedValue = string.IsNullOrEmpty(cacheValue)
@@ -83,7 +83,9 @@ public class DistributedCacheService(
         }
         catch
         {
-            return (T?)(object)cacheValue.ToString();
+            if (!ProjectUtils.IsNullOrEmpty(cacheValue))
+                return (T?)(object)cacheValue.ToString();
+            return default;
         }
     }
 

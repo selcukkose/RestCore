@@ -42,6 +42,15 @@ public class ApiResponse<T>
         IsSuccessful = true;
     }
 
+    public T? Content { get; set; }
+
+    public string ContentAsString => !string.IsNullOrEmpty(_contentAsString)
+        ? _contentAsString
+        : JsonConvert.SerializeObject(Content);
+
+    public HttpResponseHeaders Headers { get; set; }
+    public bool IsSuccessful { get; set; }
+
     private T? DeserializeContent(string content)
     {
         try
@@ -53,13 +62,4 @@ public class ApiResponse<T>
             return (T?)(object)content;
         }
     }
-
-    public T? Content { get; set; }
-
-    public string ContentAsString => !string.IsNullOrEmpty(_contentAsString)
-        ? _contentAsString
-        : JsonConvert.SerializeObject(Content);
-
-    public HttpResponseHeaders Headers { get; set; }
-    public bool IsSuccessful { get; set; }
 }

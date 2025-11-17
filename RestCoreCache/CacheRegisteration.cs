@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Newtonsoft.Json;
-using Obiwan.Cache.HybridCache;
+using RestCoreCache.Models;
 using RestCoreCache.Services;
 using StackExchange.Redis;
 
@@ -18,13 +17,13 @@ public static class CacheRegistration
     private static IServiceCollection RegisterDistributedCache(this IServiceCollection services,
         IConfiguration configuration)
     {
-        var distributedCacheConfiguration =  configuration
+        var distributedCacheConfiguration = configuration
             .GetSection("CacheSettings")
             .Get<DistributedCacheConfiguration>();
-        
+
         if (distributedCacheConfiguration == null)
             throw new Exception("DistributedCacheConfiguration is not configured properly in appsettings.json");
-        
+
         ConfigureRedis(services, distributedCacheConfiguration);
         services.AddSingleton<IDistributedCacheService, DistributedCacheService>();
         return services;
@@ -54,7 +53,7 @@ public static class CacheRegistration
                     AbortOnConnectFail = false,
                     SyncTimeout = options.ConnectionTimeout,
                     AsyncTimeout = options.ConnectionTimeout,
-                    ResolveDns = true,
+                    ResolveDns = true
                 };
 
                 foreach (var endpoint in options.RedisSentinel.SentinelHosts)
