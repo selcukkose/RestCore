@@ -29,6 +29,39 @@ bld/
 [Oo]bj/
 [Ll]og/
 
+# .NET / MSBuild build outputs (dlls, pdbs, and generated files)
+*.dll
+*.pdb
+*.exe
+*.nupkg
+*.nuspec
+*.deps.json
+*.runtimeconfig.json
+*.runtimeconfig.dev.json
+*.staticwebassets.endpoints.json
+**/bin/
+**/obj/
+**/*.AssemblyInfo.cs
+!**/Properties/AssemblyInfo.cs
+**/CoverletSourceRootsMapping*
+**/*.assets.cache
+**/*.csproj.AssemblyReference.cache
+**/*.csproj.nuget.dgspec.json
+**/*.csproj.nuget.g.props
+**/*.csproj.nuget.g.targets
+**/project.assets.json
+**/project.nuget.cache
+**/project.packagespec.json
+**/*.GeneratedMSBuildEditorConfig.editorconfig
+**/AssemblyInfoInputs.cache
+**/rider.project.model.nuget.info
+**/rider.project.restore.info
+**/CoreCompileInputs.cache
+**/FileListAbsolute.txt
+**/*.csproj.Up2Date
+**/ref/
+**/refint/
+
 # Visual Studio 2015 cache/options directory
 .vs/
 
@@ -84,7 +117,6 @@ artifacts/
 *.svclog
 *.scc
 *.db
-*.dll
 
 # Chutzpah Test files
 _Chutzpah*
@@ -283,3 +315,4 @@ pub/
 # Ignores all extra inf.yaml and app.yaml that are copied by prepare-devspaces.ps1
 src/**/app.yaml
 src/**/inf.yaml
+
