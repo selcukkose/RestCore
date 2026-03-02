@@ -7,7 +7,7 @@
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <PackageVersion>0.0.1</PackageVersion>
         <Title>RestCore</Title>
-        <Authors>Selçuk Köse</Authors>
+        <Authors>sekose</Authors>
         <Description>Provides client helper services.</Description>
         <RepositoryType>Git</RepositoryType>
         <PackageReleaseNotes>Helpers for header settings created, name fixed</PackageReleaseNotes>
@@ -19,11 +19,8 @@
         <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0"/>
         <PackageReference Include="Newtonsoft.Json" Version="13.0.3"/>
         <PackageReference Include="protobuf-net" Version="3.2.30"/>
+        <PackageReference Include="RestCoreCache" Version="1.0.0" />
         <PackageReference Include="StackExchange.Redis" Version="2.9.11"/>
     </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="..\RestCoreCache\RestCoreCache.csproj"/>
-    </ItemGroup>
-
+    
 </Project>

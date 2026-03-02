@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package >
+    <metadata>
+        <id>RestCore</id>
+        <version>0.0.</version>
+        <authors>sekose</authors>
+        <owners>sekose</owners>
+        <requireLicenseAcceptance>false</requireLicenseAcceptance>
+        <description>This package contains Restful service infrastructure</description>
+        <releaseNotes>Initial</releaseNotes>
+        <tags>Restful</tags>
+    </metadata>
+</package>
