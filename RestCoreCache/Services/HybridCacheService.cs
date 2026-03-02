@@ -26,7 +26,7 @@ public class HybridCacheService(
     public T? Get<T>(string key)
     {
         var cacheValue = inMemoryCacheService.Get<T>(key);
-        return ProjectUtils.IsNullOrEmpty(cacheValue) ? distributedCacheService.Get<T>(key) : default;
+        return !ProjectUtils.IsNullOrEmpty(cacheValue) ? cacheValue : distributedCacheService.Get<T>(key);
     }
 
     public bool Remove(string key)

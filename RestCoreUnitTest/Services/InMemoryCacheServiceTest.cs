@@ -81,9 +81,40 @@ public class InMemoryCacheServiceTest
         Thread.Sleep(2000); // Wait for expiration
 
         // Act
-        var result = _cacheService.Get<string>(TestKey);
+        var result = _cacheService.Get<string>(testKeyForExpire);
 
         // Assert
         Assert.Null(result);
+    }
+
+    [Fact]
+    public void Add_NullValue_ShouldReturnFalse()
+    {
+        var result = _cacheService.Add("nullKey", (string)null!, TestExpiration);
+        Assert.False(result);
+    }
+
+    [Fact]
+    public void Get_NonExistentKey_ShouldReturnDefault()
+    {
+        var result = _cacheService.Get<string>("nonexistent");
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public void Remove_NonExistentKey_ShouldReturnFalse()
+    {
+        var result = _cacheService.Remove("nonexistent");
+        Assert.False(result);
+    }
+
+    [Fact]
+    public void Add_ObjectValue_ShouldSerializeAndRetrieve()
+    {
+        var obj = new { Id = 1, Name = "Test" };
+        _cacheService.Add("objKey", obj, TestExpiration);
+        var result = _cacheService.Get<string>("objKey");
+        Assert.NotNull(result);
+        Assert.Contains("Test", result);
     }
 }

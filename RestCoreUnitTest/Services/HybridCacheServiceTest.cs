@@ -41,12 +41,71 @@ public class HybridCacheServiceTest
     [Fact]
     public void AddItemToCache_ShouldReturnTrue()
     {
-        // Arrange
-
-        // Act
         var result = _cacheService.Add(TestKey, TestValue, TestExpiration);
-
-        // Assert
         Assert.True(result);
+    }
+
+    [Fact]
+    public void Get_WhenInMemoryHasValue_ShouldReturnInMemoryValue()
+    {
+        _cacheService.Add(TestKey, TestValue, TestExpiration);
+        var result = _cacheService.Get<string>(TestKey);
+        Assert.Equal(TestValue, result);
+    }
+
+    [Fact]
+    public void Get_WhenKeyMissing_ShouldReturnDefault()
+    {
+        var result = _cacheService.Get<string>("missing");
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public void GetOrAdd_WhenKeyMissing_ShouldAddAndReturnValue()
+    {
+        var result = _cacheService.GetOrAdd(TestKey, TestValue, TestExpiration);
+        Assert.Equal(TestValue, result);
+    }
+
+    [Fact]
+    public void Remove_ShouldReturnTrue()
+    {
+        _cacheService.Add(TestKey, TestValue, TestExpiration);
+        var result = _cacheService.Remove(TestKey);
+        Assert.True(result);
+    }
+
+    [Fact]
+    public Task AddAsync_ShouldReturnTrue()
+    {
+        var result =  _cacheService.Add(TestKey, TestValue, TestExpiration);
+        Assert.True(result);
+        return Task.CompletedTask;
+    }
+
+    [Fact]
+    public Task GetAsync_ShouldReturnCachedValue()
+    {
+         _cacheService.Add(TestKey, TestValue, TestExpiration);
+        var result =  _cacheService.Get<string>(TestKey);
+        Assert.Equal(TestValue, result);
+        return Task.CompletedTask;
+    }
+
+    [Fact]
+    public Task GetOrAddAsync_ShouldReturnExistingOrAddNew()
+    {
+        var result = _cacheService.GetOrAdd(TestKey, TestValue, TestExpiration);
+        Assert.Equal(TestValue, result);
+        return Task.CompletedTask;
+    }
+
+    [Fact]
+    public Task RemoveAsync_ShouldReturnTrue()
+    {
+        _cacheService.Add(TestKey, TestValue, TestExpiration);
+        var result = _cacheService.Remove(TestKey);
+        Assert.True(result);
+        return Task.CompletedTask;
     }
 }

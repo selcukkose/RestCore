@@ -22,6 +22,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\RestCore\RestCore.csproj"/>
         <ProjectReference Include="..\RestCoreCache\RestCoreCache.csproj"/>
     </ItemGroup>
 

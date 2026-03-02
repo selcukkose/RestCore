@@ -89,12 +89,39 @@ public class DistributedCacheServiceTest
     [Fact]
     public void GetOrAddItem_ShouldAddNewValue()
     {
-        // Arrange
-
-        // Act
         var result = _cacheService.GetOrAdd(TestKey, TestValue, TestExpiration);
-
-        // Assert
         Assert.Equal(TestValue, result);
+    }
+
+    [Fact]
+    public void Add_NullValue_ShouldReturnFalse()
+    {
+        var result = _cacheService.Add("nullKey", (string)null!, TestExpiration);
+        Assert.False(result);
+    }
+
+    [Fact]
+    public async Task AddAsync_NullValue_ShouldReturnFalse()
+    {
+        var service = (IDistributedCacheService)_cacheService;
+        var result = await service.AddAsync("nullKey", (string)null!, TestExpiration);
+        Assert.False(result);
+    }
+
+    [Fact]
+    public async Task GetAsync_WhenKeyMissing_ShouldReturnDefault()
+    {
+        var service = (IDistributedCacheService)_cacheService;
+        var result = await service.GetAsync<string>("missing");
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public async Task RemoveAsync_ShouldReturnTrue()
+    {
+        _cacheService.Add(TestKey, TestValue, TestExpiration);
+        var service = (IDistributedCacheService)_cacheService;
+        var result = await service.RemoveAsync(TestKey);
+        Assert.True(result);
     }
 }
