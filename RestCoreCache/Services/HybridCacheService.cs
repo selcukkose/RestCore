@@ -11,7 +11,7 @@ public class HybridCacheService(
     {
         var inMemoryCacheResult = inMemoryCacheService.Add(key, value, expiration);
         var distributedCacheResult = distributedCacheService.Add(key, value, expiration);
-        return inMemoryCacheResult && distributedCacheResult;
+        return inMemoryCacheResult || distributedCacheResult;
     }
 
     public T? GetOrAdd<T>(string key, T? value, TimeSpan expiration)

@@ -55,7 +55,7 @@ public class InMemoryCacheService : IInMemoryCacheService
 
             var value = InMemoryCache[key];
 
-            return IsKeyExists(key) ? JsonConvert.DeserializeObject<T>(InMemoryCache[key]) : default;
+            return IsKeyExists(key) ? JsonConvert.DeserializeObject<T>(value) : default;
         }
         catch
         {

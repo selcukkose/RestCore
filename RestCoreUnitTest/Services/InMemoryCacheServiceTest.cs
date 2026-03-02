@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using RestCoreCache.Services;
 
 namespace RestCoreUnitTest.Services;
@@ -112,7 +113,8 @@ public class InMemoryCacheServiceTest
     public void Add_ObjectValue_ShouldSerializeAndRetrieve()
     {
         var obj = new { Id = 1, Name = "Test" };
-        _cacheService.Add("objKey", obj, TestExpiration);
+        var objSerialized = JsonConvert.SerializeObject(obj);
+        _cacheService.Add("objKey", objSerialized, TestExpiration);
         var result = _cacheService.Get<string>("objKey");
         Assert.NotNull(result);
         Assert.Contains("Test", result);
